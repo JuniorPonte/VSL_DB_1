@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Bricks · Presentación Ejecutiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FE7F00;
+    --orange-dim: rgba(254,127,0,0.12);
+    --orange-mid: rgba(254,127,0,0.35);
+    --bg-deep: #050c14;
+    --bg-mid: #091520;
+    --bg-card: #0d1f2e;
+    --bg-card2: #0a1825;
+    --text: #e8e8e8;
+    --text-dim: #8fa8bb;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.07);
+    --border-orange: rgba(254,127,0,0.25);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--orange);
+    text-align: center;
+    padding: 7px 20px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    display: none;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 36px);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1240px, calc(100% - 140px));
+    min-height: calc(100vh - 36px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(254,127,0,0.12) 0 0) top 44px right 44px / 120px 1px no-repeat,
+      linear-gradient(180deg, rgba(254,127,0,0.12) 0 0) top 44px right 44px / 1px 120px no-repeat,
+      linear-gradient(90deg, rgba(255,255,255,0.06) 0 0) top 62px right 62px / 64px 1px no-repeat,
+      linear-gradient(180deg, rgba(255,255,255,0.06) 0 0) top 62px right 62px / 1px 64px no-repeat,
+      linear-gradient(90deg, rgba(254,127,0,0.09) 0 0) bottom 44px left 44px / 96px 1px no-repeat,
+      linear-gradient(180deg, rgba(254,127,0,0.09) 0 0) bottom 44px left 44px / 1px 96px no-repeat,
+      radial-gradient(circle at top right, rgba(254,127,0,0.06), transparent 24%),
+      radial-gradient(circle at bottom left, rgba(255,255,255,0.025), transparent 18%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle, rgba(254,127,0,0.1) 1px, transparent 1px) top 86px right 86px / 14px 14px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px) bottom 86px left 86px / 14px 14px no-repeat;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LEFT COLUMN ── */
+  .hero-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 112px 44px 24px 60px;
+    gap: 0;
+  }
+
+  .hero-corner-brand {
+    position: absolute;
+    top: 28px;
+    left: 60px;
+    width: min(220px, 26vw);
+    height: auto;
+    display: block;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  .headline {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .headline em {
+    font-style: normal;
+    color: var(--orange);
+    position: relative;
+  }
+
+  .subline {
+    font-size: clamp(13px, 1vw, 15px);
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.55;
+    max-width: 480px;
+    margin-bottom: 22px;
+  }
+
+  /* ── VALUE PILLS ── */
+  .value-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+  .pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .pill:first-child {
+    padding-top: 0;
+  }
+  .pill:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .pill:hover {
+    transform: translateX(4px);
+    border-color: rgba(254,127,0,0.18);
+  }
+  .pill-icon {
+    width: 23px;
+    height: 23px;
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .pill-copy {
+    display: grid;
+    gap: 5px;
+  }
+  .pill-title {
+    color: var(--white);
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: clamp(15px, 1.05vw, 17px);
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    line-height: 1.15;
+  }
+  .pill-desc {
+    color: #8fa0b7;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── CTA BLOCK ── */
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    align-self: flex-start;
+    box-shadow: 0 4px 24px rgba(254,127,0,0.28);
+  }
+  .btn-primary:hover {
+    background: #ff9120;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba(254,127,0,0.38);
+  }
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+  }
+  .microcopy {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .microcopy svg { flex-shrink: 0; }
+
+  /* ── AUTHORITY STRIP ── */
+  .authority {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .authority-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid rgba(254,127,0,0.35);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    flex-shrink: 0;
+    display: block;
+  }
+  .authority-text {
+    font-size: 13.5px;
+    color: #a0aec0;
+    line-height: 1.55;
+  }
+  .authority-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+  }
+  .authority-stats {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── RIGHT COLUMN / VIDEO CARD ── */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px 16px 8px;
+  }
+
+  .video-card {
+    width: 100%;
+    max-width: 640px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-orange);
+    background: var(--bg-card);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(254,127,0,0.1);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 36px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(254,127,0,0.25);
+  }
+
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #0a1825 0%, #0d2035 50%, #081520 100%);
+    overflow: hidden;
+  }
+
+  .video-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5,12,20,0.34) 0%, rgba(5,12,20,0.12) 26%, rgba(5,12,20,0.08) 56%, rgba(5,12,20,0.28) 100%);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .video-thumb > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.94;
+    filter: saturate(0.94) contrast(1.02) brightness(0.88);
+  }
+
+  /* construction site silhouette */
+  .video-thumb-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(254,127,0,0.05) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(5,12,20,0.06) 0%, rgba(5,12,20,0.18) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* grid lines in thumbnail */
+  .thumb-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(254,127,0,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(254,127,0,0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.24;
+  }
+
+  /* Gantt/data visualization silhouette */
+  .thumb-data {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    opacity: 0.4;
+  }
+  .thumb-bar {
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+  }
+
+  .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 12px rgba(254,127,0,0.15), 0 8px 32px rgba(254,127,0,0.4);
+    transition: all 0.2s;
+    z-index: 2;
+  }
+  .video-card:hover .play-btn {
+    background: #ff9120;
+    box-shadow: 0 0 0 16px rgba(254,127,0,0.12), 0 12px 40px rgba(254,127,0,0.5);
+    transform: translate(-50%, -60%) scale(1.07);
+  }
+  .play-btn svg { width: 22px; height: 22px; fill: #fff; margin-left: 4px; }
+
+  .video-badge-duration {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    background: rgba(7,14,24,0.98);
+    border: 1px solid rgba(254,127,0,0.48);
+    color: #ffb357;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.34);
+    text-shadow: 0 1px 10px rgba(254,127,0,0.18);
+  }
+  .video-overlay-copy {
+    display: none;
+  }
+
+  .video-title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+    max-width: none;
+    margin: 0 auto;
+    text-shadow: none;
+  }
+
+  .video-overlay-copy .video-brand {
+    display: none;
+  }
+
+  .video-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 78px;
+    padding: 16px 24px 18px;
+    background: rgba(6,13,22,0.92);
+    border-top: 1px solid var(--border);
+  }
+
+  .video-card-body .video-brand {
+    display: none;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    padding: 64px 20px 26px;
+    text-align: center;
+  }
+
+  .site-footer__inner {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+  }
+
+  .site-footer__logo {
+    width: min(210px, 58vw);
+    margin: 0 auto 26px;
+    display: block;
+  }
+
+  .site-footer__copy {
+    color: var(--white);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .site-footer__copy p {
+    margin: 0 0 10px;
+  }
+
+  .site-footer__copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .site-footer__legal {
+    margin-top: 18px;
+    color: #f2f4f7;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .site-footer__privacy {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--orange);
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__privacy:hover {
+    color: #ff9120;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #f6f6f7;
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 610px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.7);
+    animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.94) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-header {
+    background: #f6f6f7;
+    padding: 24px 32px 18px;
+    border-bottom: 1px solid rgba(16,24,40,0.1);
+    position: relative;
+    text-align: center;
+  }
+  .modal-eyebrow {
+    display: none;
+  }
+  .modal-title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #2b3345;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .modal-subtitle {
+    font-size: 13px;
+    color: #71809b;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(16,24,40,0.05);
+    border: 1px solid rgba(16,24,40,0.08);
+    color: #71809b;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(16,24,40,0.1); color: #2b3345; }
+
+  .modal-body {
+    padding: 26px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .form-group {
+    position: relative;
+  }
+  .form-label {
+    display: none;
+  }
+  .form-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: #9aa8b9;
+    pointer-events: none;
+  }
+  .form-input {
+    background: #ffffff;
+    border: 1px solid rgba(254,127,0,0.9);
+    border-radius: 4px;
+    color: #2b3345;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    height: 32px;
+    padding: 0 12px 0 30px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input::placeholder { color: #97a2b0; }
+  .form-input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(254,127,0,0.12);
+  }
+
+  .btn-submit {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px auto 0;
+    min-width: 140px;
+    box-shadow: 0 4px 20px rgba(254,127,0,0.3);
+  }
+  .btn-submit:hover {
+    background: #ff9120;
+    box-shadow: 0 8px 28px rgba(254,127,0,0.45);
+    transform: translateY(-1px);
+  }
+
+  .modal-legal {
+    font-size: 11px;
+    color: rgba(113,128,155,0.85);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav {
+      display: none;
+    }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      width: calc(100% - 32px);
+      min-height: auto;
+    }
+    .hero-left {
+      padding: 96px 24px 32px;
+      order: 1;
+    }
+    .hero-corner-brand {
+      top: 24px;
+      left: 24px;
+      width: min(180px, 44vw);
+    }
+    .hero-right {
+      padding: 0 20px 40px;
+      order: 2;
+    }
+    .authority { flex-wrap: wrap; gap: 12px; }
+    .authority-stats { margin-left: 0; }
+    .btn-primary { align-self: stretch; justify-content: center; }
+    .headline { font-size: 32px; }
+    .modal { max-width: 100%; }
+    .modal-header, .modal-body { padding-left: 24px; padding-right: 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .site-footer {
+      padding-top: 48px;
+      padding-bottom: 24px;
+    }
+    .site-footer__copy,
+    .site-footer__legal {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .site-footer__privacy {
+      font-size: 16px;
+    }
+    .pill {
+      gap: 14px;
+      padding: 15px 0;
+    }
+    .pill-icon {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+    }
+    .pill-title {
+      font-size: 15px;
+    }
+    .pill-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .video-title {
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  Para líderes de proyectos y obras de +US$5M en el Perú
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+  <!-- LEFT -->
+  <div class="hero-left">
+    <img
+      class="hero-corner-brand"
+      src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+      alt="Digital Bricks"
+    >
+    <div class="eyebrow">Presentación ejecutiva</div>
+    <h1 class="headline">
+      El problema no es<br>
+      la falta de datos.<br>
+      Es la <em>falta de control</em><br>
+      sobre ellos.
+    </h1>
+
+    <p class="subline">
+      Descubre por qué tantos proyectos pierden control sobre plazo, costo e información, y cómo detectar los puntos que hoy generan retrasos, retrabajos y falta de trazabilidad en obra.
+    </p>
+
+    <div class="value-pills">
+      <div class="pill">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5" cy="6" r="2.2"></circle>
+          <circle cx="19" cy="6" r="2.2"></circle>
+          <circle cx="12" cy="18" r="2.2"></circle>
+          <path d="M7 7.3 10.5 15"></path>
+          <path d="M17 7.3 13.5 15"></path>
+        </svg>
+        <div class="pill-copy">
+          <div class="pill-title">Información dispersa:</div>
+          <div class="pill-desc">Entre Excel, WhatsApp y reportes aislados.</div>
+        </div>
+      </div>
+      <div class="pill">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.5"></circle>
+          <path d="M4 12h2.5"></path>
+          <path d="M17.5 12H20"></path>
+          <path d="m6.3 6.3 1.8 1.8"></path>
+          <path d="m15.9 15.9 1.8 1.8"></path>
+          <path d="m17.7 6.3-1.8 1.8"></path>
+          <path d="m8.1 15.9-1.8 1.8"></path>
+        </svg>
+        <div class="pill-copy">
+          <div class="pill-title">Fallas de coordinación:</div>
+          <div class="pill-desc">Decisiones tomadas con datos desactualizados.</div>
+        </div>
+      </div>
+      <div class="pill">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 18h18"></path>
+          <path d="M5 15V9"></path>
+          <path d="M10 15V6"></path>
+          <path d="M15 15v-3"></path>
+          <path d="M20 15V5"></path>
+          <path d="M5 9h5"></path>
+          <path d="M10 6h10"></path>
+          <path d="M15 12h5"></path>
+        </svg>
+        <div class="pill-copy">
+          <div class="pill-title">Hoja de ruta digital:</div>
+          <div class="pill-desc">Adaptada a la madurez real de tu empresa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <button class="btn-primary" onclick="openModal()">
+        <svg class="btn-icon" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+          <path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"/>
+        </svg>
+        Acceder a la presentación
+      </button>
+      <div class="microcopy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        Solicita acceso con tu correo corporativo.
+      </div>
+    </div>
+
+    <div class="authority">
+      <img
+        class="authority-avatar"
+        src="https://www.germanelera.com/wp-content/uploads/2021/05/German-Elera.jpg"
+        alt="Foto de Germán Elera"
+      >
+      <div class="authority-text">
+        <strong>Germán Elera</strong>
+        Director de Digital Bricks · Experto en transformación digital para construcción
+      </div>
+      <div class="authority-stats">
+        <div class="stat">
+          <div class="stat-num">+100</div>
+          <div class="stat-label">Empresas asesoradas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">+5,000</div>
+          <div class="stat-label">Profesionales capacitados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+    <div class="video-card" onclick="openModal()">
+      <div class="video-thumb">
+        <img src="https://digitalbricks.com.pe/wp-content/uploads/2025/03/DB-Aeropuerto.jpg" alt="Miniatura de la presentación ejecutiva de Digital Bricks">
+        <div class="thumb-grid"></div>
+        <div class="video-thumb-bg">
+          <!-- Data viz silhouette -->
+          <svg width="90%" height="80%" viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.08; position:absolute;">
+            <!-- Gantt bars -->
+            <rect x="80" y="20" width="180" height="10" rx="3" fill="#FE7F00"/>
+            <rect x="80" y="38" width="120" height="10" rx="3" fill="#FE7F00" opacity=".6"/>
+            <rect x="80" y="56" width="220" height="10" rx="3" fill="#FE7F00" opacity=".4"/>
+            <rect x="80" y="74" width="90"  height="10" rx="3" fill="#FE7F00" opacity=".6"/>
+            <rect x="80" y="92" width="160" height="10" rx="3" fill="#FE7F00" opacity=".3"/>
+            <!-- Labels -->
+            <rect x="0"  y="20" width="70" height="10" rx="3" fill="rgba(255,255,255,0.25)"/>
+            <rect x="0"  y="38" width="60" height="10" rx="3" fill="rgba(255,255,255,0.15)"/>
+            <rect x="0"  y="56" width="65" height="10" rx="3" fill="rgba(255,255,255,0.2)"/>
+            <rect x="0"  y="74" width="55" height="10" rx="3" fill="rgba(255,255,255,0.15)"/>
+            <rect x="0"  y="92" width="70" height="10" rx="3" fill="rgba(255,255,255,0.2)"/>
+            <!-- vertical timeline -->
+            <line x1="80" y1="10" x2="80" y2="110" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <!-- cost chart -->
+            <polyline points="320,160 340,130 360,145 380,100 400,120 420,80 440,95 460,70" stroke="#FE7F00" stroke-width="2" fill="none" opacity="0.7"/>
+            <polyline points="320,160 340,150 360,155 380,140 400,148 420,135 440,142 460,130" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+            <!-- alert icon -->
+            <polygon points="395,30 410,55 380,55" fill="#FE7F00" opacity="0.9"/>
+            <rect x="393" y="37" width="4" height="10" rx="2" fill="#fff" opacity="0.9"/>
+            <circle cx="395" cy="51" r="2" fill="#fff" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="play-btn">
+          <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+            <path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"/>
+          </svg>
+        </div>
+        <div class="video-badge-duration">6 min</div>
+        <div class="video-overlay-copy">
+          <div class="video-title">Qué está frenando el control real del proyecto</div>
+          <img
+            class="video-brand"
+            src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+            alt="Digital Bricks"
+          >
+        </div>
+      </div>
+
+      <div class="video-card-body">
+        <div class="video-title">Qué está frenando el control real del proyecto</div>
+        <img
+          class="video-brand"
+          src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+          alt="Digital Bricks"
+        >
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <img
+      class="site-footer__logo"
+      src="https://digitalbricks.com.pe/wp-content/uploads/2023/09/Logo-Blanco-DB1-1024x320.png"
+      alt="Digital Bricks"
+    >
+    <div class="site-footer__copy">
+      <p>Digital Bricks © 2025</p>
+    </div>
+    <div class="site-footer__legal">
+      <p>Este sitio web no forma parte del sitio web de YouTube, Google, Facebook o Meta; ni de Google Inc ni de Facebook Inc.</p>
+      <p>Además, este sitio web NO cuenta con el respaldo de YouTube, Google o Facebook de ninguna manera. FACEBOOK es una marca registrada de FACEBOOK Inc. YOUTUBE es una marca registrada de GOOGLE Inc.</p>
+    </div>
+    <a class="site-footer__privacy" href="https://digitalbricks.com.pe/politicas-de-privacidad/" target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-eyebrow">Acceso a presentación ejecutiva</div>
+      <div class="modal-title">Ingresa tus datos para empezar a ver</div>
+      <div class="modal-subtitle">Déjanos tu correo corporativo para desbloquear la presentación ejecutiva.</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <input class="form-input" type="text" placeholder="Nombre">
+        </div>
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <input class="form-input" type="text" placeholder="Apellido">
+        </div>
+      </div>
+      <div class="form-group">
+        <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m4 7 8 6 8-6"></path>
+        </svg>
+        <input class="form-input" type="email" placeholder="Correo electrónico">
+      </div>
+      <div class="form-group">
+        <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2.5" width="10" height="19" rx="2"></rect>
+          <path d="M11 18h2"></path>
+        </svg>
+        <input class="form-input" type="text" placeholder="Celular">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7h18"></path>
+            <path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+            <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          </svg>
+          <input class="form-input" type="text" placeholder="Cargo">
+        </div>
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 10h.01"></path>
+            <path d="M15 10h.01"></path>
+            <path d="M9 14h.01"></path>
+            <path d="M15 14h.01"></path>
+          </svg>
+          <input class="form-input" type="text" placeholder="Empresa">
+        </div>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">
+        Ver Ahora
+      </button>
+      <div class="modal-legal">
+        Tus datos son gestionados con estricta confidencialidad.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  function submitForm() {
+    // Redirect to original Zoho form on submit
+    window.location.href = 'https://forms.zohopublic.com/digitalbricks/form/Datosdecontactoparaparticipar/formperma/fw89v0zCcQjCKSIjSg6lEqt3anoz4rKaHQaAUaKFKQ0';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
